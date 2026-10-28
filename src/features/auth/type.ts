@@ -5,4 +5,8 @@ export interface LoginProps {
   username: string;
   //   Das Passwort muss ein String sein
   password: string;
+
+  onUsernameChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onPasswordChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onlogin: (e: React.SubmitEvent<HTMLFormElement>) => void;
 }
