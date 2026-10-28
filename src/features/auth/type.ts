@@ -5,4 +5,6 @@ export interface LoginProps {
   username: string;
   //   Das Passwort muss ein String sein
   password: string;
+
+  onlogin: () => void;
 }
