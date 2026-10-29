@@ -5,10 +5,10 @@ function LoginForm({
   password,
   onUsernameChange,
   onPasswordChange,
-  onlogin,
+  onLogin,
 }: LoginProps) {
   return (
-    <form onSubmit={onlogin} className="w-1/2 border">
+    <form onSubmit={onLogin} className="">
       <div>
         <label htmlFor="username">Benuztname</label>
         <input

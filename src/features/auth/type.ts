@@ -8,5 +8,5 @@ export interface LoginProps {
 
   onUsernameChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onPasswordChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  onlogin: (e: React.SubmitEvent<HTMLFormElement>) => void;
+  onLogin: (e: React.SubmitEvent<HTMLFormElement>) => void;
 }
