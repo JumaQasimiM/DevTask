@@ -90,6 +90,22 @@ const Dashboard = () => {
               </div>
             </div>
           </section>
+          {/* ============================================== */}
+          <section className="flex justify-between items-center px-3 py-3">
+            <div>
+              <h1 className="text-xl font-bold">Welcome back! Ali</h1>
+              <h1 className="text-gray-400">
+                Here's what's happening with your work today!
+              </h1>
+            </div>
+            <div>
+              <button className="bg-teal-600 px-3 py-2 rounded text-white text-sm">
+                {" "}
+                + Create project
+              </button>
+            </div>
+          </section>
+          {/* ============================================== */}
         </main>
       </div>
     </div>
