@@ -6,6 +6,9 @@ import {
   Users,
   Activity,
   Bell,
+  CalendarDays,
+  CheckCircle2,
+  Check,
 } from "lucide-react";
 
 // image
@@ -17,6 +20,41 @@ const navigation = [
   { name: "Tasks", icon: CheckSquare, active: true },
   { name: "Team", icon: Users },
   { name: "Settings", icon: Settings },
+];
+// cards
+const stats = [
+  {
+    title: "Total Tasks",
+    value: 40,
+    change: "+23%",
+    icon: CheckSquare,
+    positive: true,
+    color: "bg-blue-50 ",
+  },
+  {
+    title: "In Progress",
+    value: 10,
+    change: "+23%",
+    icon: Check,
+    positive: true,
+    color: "bg-blue-50",
+  },
+  {
+    title: "Completed",
+    value: 6,
+    change: "+23%",
+    icon: CheckCircle2,
+    positive: true,
+    color: "bg-blue-50 ",
+  },
+  {
+    title: "Overdue",
+    value: "02",
+    change: "-8%",
+    icon: CalendarDays,
+    positive: true,
+    color: "bg-rose-50",
+  },
 ];
 const Dashboard = () => {
   return (
@@ -90,7 +128,7 @@ const Dashboard = () => {
               </div>
             </div>
           </section>
-          {/* ============================================== */}
+          {/* ========================= Welcome header ===================== */}
           <section className="flex justify-between items-center px-3 py-3">
             <div>
               <h1 className="text-xl font-bold">Welcome back! Ali</h1>
@@ -106,6 +144,24 @@ const Dashboard = () => {
             </div>
           </section>
           {/* ============================================== */}
+          {/* ============================= Cards ================== */}
+          <section className="grid grid-cols-1 md:grid-cols-4 bg-sky-900 text-white p-3">
+            {stats.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div className={`bg-${item.color} `}>
+                  <h1>{item.title}</h1>
+                  <h1>{item.value}</h1>
+
+                  <div className="flex justify-between items-center px-3">
+                    <Icon size={22} />
+
+                    <span>{item.change}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </section>
         </main>
       </div>
     </div>
