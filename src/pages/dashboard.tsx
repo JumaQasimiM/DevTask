@@ -57,6 +57,50 @@ const stats = [
     color: "bg-rose-50",
   },
 ];
+// recent tasks
+const tasks = [
+  {
+    name: "Design Landing Page",
+    project: "Website Design",
+    date: "Apr 25, 2026",
+    status: "In Progress",
+    priority: "High",
+  },
+  {
+    name: "Implement Authentication",
+    project: "Dashboard App",
+    date: "Apr 27, 2026",
+    status: "Completed",
+    priority: "Medium",
+  },
+  {
+    name: "Update Documentation",
+    project: "Documentation",
+    date: "Apr 29, 2026",
+    status: "Pending",
+    priority: "Low",
+  },
+  {
+    name: "Fix Responsive Layout",
+    project: "Website Design",
+    date: "May 02, 2026",
+    status: "In Progress",
+    priority: "High",
+  },
+];
+
+// statusStyle
+const statusStyle: Record<string, string> = {
+  "In Progress": "text-white bg-teal-500",
+  Completed: "bg-emerald-50 text-emerald-700",
+  Pending: "bg-amber-50 text-amber-700",
+};
+// priorityStyles
+const priorityStyles: Record<string, string> = {
+  High: "text-rose-600",
+  Medium: "text-amber-600",
+  Low: "text-slate-500",
+};
 const Dashboard = () => {
   return (
     <div className="w-full min-h-screen">
@@ -175,6 +219,81 @@ const Dashboard = () => {
               );
             })}
           </section>
+          {/* ========================================= Recent Tasks  ===========================================*/}
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 p-3">
+            <section className="min-w-0 rounded p-5 shadow-md xl:col-span-2">
+              {/* ================ Table ============= */}
+              {/* header */}
+              <div className="mb-6 flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg font-bold text-slate-900">
+                    Recent Tasks
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-400">
+                    Track your latest activities
+                  </p>
+                </div>
+
+                <button className="text-sm font-semibold text-indigo-600 hover:text-indigo-800">
+                  View all
+                </button>
+              </div>
+
+              {/* table of content */}
+              <div className="overflow-x-auto">
+                <table className="w-full max-w-[650px] text-left">
+                  <thead>
+                    <tr className="border-b border-b-gray-400 text-xs uppercase tracking-wide">
+                      <th className="p-2 font-medium">TASK</th>
+                      <th className="p-2 font-medium">PROJECT</th>
+                      <th className="p-2 font-medium">DUE DATE</th>
+                      <th className="p-2 font-medium">STATUS</th>
+                      <th className="p-2 font-medium">PRIORITY</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tasks.map((item) => (
+                      <tr className="border-b border-gray-400 last:border-0 hover:bg-gray-200 cursor-pointer">
+                        <td className="py-5 pr-4 text-sm font-semibol text-gray-600d">
+                          {item.name}
+                        </td>
+                        <td className="py-5 pr-4 text-sm  text-gray-600">
+                          {item.project}
+                        </td>
+
+                        <td className="py-5 pr-4 text-sm  text-gray-600">
+                          {item.date}
+                        </td>
+                        <td className="py-5 pr-4 text-sm ">
+                          <span
+                            className={`whitespace-nowrap rounded-full font-semibold px-2 py-1 ${statusStyle[item.status]}`}
+                          >
+                            {item.status}
+                          </span>
+                        </td>
+                        <td className="py-5 pr-4 text-sm">
+                          <span
+                            className={`whitespace-nowrap rounded-full font-semibold px-2 py-1 ${priorityStyles[item.priority]}`}
+                          >
+                            {item.priority}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            {/* ====================== Quick Actions ==================== */}
+            <section>
+              {/* title */}
+              <h1>Quick Actions</h1>
+              <p> + New Project</p>
+              <p> + New Task</p>
+              <p> invite Member</p>
+            </section>
+          </div>
         </main>
       </div>
     </div>
