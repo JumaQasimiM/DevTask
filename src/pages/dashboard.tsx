@@ -9,6 +9,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Check,
+  ArrowUpRight,
 } from "lucide-react";
 
 // image
@@ -94,7 +95,7 @@ const Dashboard = () => {
           {/* header */}
           <section className=" flex justify-between items-center gap-3 bg-gray-50">
             {/* serach */}
-            <div className="flex justify-between items-center gap-3 w-1/2 rounded border-none px-3 py-2 my-3">
+            <div className="hidden sm:flex justify-between items-center gap-3 w-2/3 md:w-1/2 rounded border-none px-3 py-2 my-3">
               <input
                 type="search"
                 placeholder="Search ... "
@@ -131,33 +132,45 @@ const Dashboard = () => {
           {/* ========================= Welcome header ===================== */}
           <section className="flex justify-between items-center px-3 py-3">
             <div>
-              <h1 className="text-xl font-bold">Welcome back! Ali</h1>
-              <h1 className="text-gray-400">
+              <h1 className="text-xl font-bold text-gray-700">
+                Welcome back! Ali
+              </h1>
+              <h1 className="text-gray-500 text-sm">
                 Here's what's happening with your work today!
               </h1>
             </div>
             <div>
-              <button className="bg-teal-600 px-3 py-2 rounded text-white text-sm">
+              <button className="bg-teal-600 px-3 py-2 rounded text-white text-sm transition delay-150 duration-300 ease-in-out hover:-translate-y-1  hover:bg-gray-800 cursor-pointer">
                 {" "}
-                + Create project
+                <span className="font-bold text-xl">+</span> Create project
               </button>
             </div>
           </section>
           {/* ============================================== */}
+
           {/* ============================= Cards ================== */}
-          <section className="grid grid-cols-1 md:grid-cols-4 bg-sky-900 text-white p-3">
+          <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5  text-white p-3">
             {stats.map((item) => {
               const Icon = item.icon;
               return (
-                <div className={`bg-${item.color} `}>
-                  <h1>{item.title}</h1>
-                  <h1>{item.value}</h1>
-
-                  <div className="flex justify-between items-center px-3">
-                    <Icon size={22} />
-
-                    <span>{item.change}</span>
+                <div
+                  className={`bg-${item.color} bg-teal-800 gap-2 p-4 rounded cursor-pointer transition delay-150 duration-300 ease-in-out hover:-translate-y-2 hover:bg-gray-800`}
+                >
+                  <div className="flex justify-between items-center">
+                    <h1 className="text-gray-300">{item.title}</h1>
+                    <Icon size={28} />
                   </div>
+                  <div className="flex justify-between items-center my-4">
+                    <h1 className="text-3xl font-bold">{item.value}</h1>
+
+                    <p className="flex items-center gap-2 text-sm text-green-300">
+                      <ArrowUpRight size={16} />
+                      <span>{item.change}</span>
+                    </p>
+                  </div>
+                  <h1 className="text-gray-300 text-sm md:text-sm font-semibold">
+                    Compared to last month
+                  </h1>
                 </div>
               );
             })}
