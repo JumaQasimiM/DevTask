@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Check,
   ArrowUpRight,
+  Plus,
 } from "lucide-react";
 
 // image
@@ -286,12 +287,23 @@ const Dashboard = () => {
               </div>
             </section>
             {/* ====================== Quick Actions ==================== */}
-            <section>
+            <section className="rounded shadow-2xl p-3 space-y-6">
               {/* title */}
-              <h1>Quick Actions</h1>
-              <p> + New Project</p>
-              <p> + New Task</p>
-              <p> invite Member</p>
+              <h1 className="text-2xl font-bold mb-5 text-gray-800">
+                Quick Actions
+              </h1>
+              <div className="flex items-center  gap-2 bg-teal-800 text-white/90 font-semibold border-2 border-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
+                {" "}
+                <Plus size={19} className="" /> New Project
+              </div>
+              <div className="flex items-center  gap-2 text-gray-800 font-semibold border-2 border-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
+                {" "}
+                <CheckSquare size={19} className="text-indigo-600" /> New Task
+              </div>
+              <div className="flex items-center  gap-2 text-gray-800 font-semibold border-2 border-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
+                {" "}
+                <Users size={19} className="text-indigo-600" /> invite Member
+              </div>
             </section>
           </div>
         </main>
