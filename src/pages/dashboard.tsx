@@ -11,6 +11,8 @@ import {
   Check,
   ArrowUpRight,
   Plus,
+  AlertCircle,
+  ArrowDownRight,
 } from "lucide-react";
 
 // image
@@ -31,7 +33,7 @@ const stats = [
     change: "+23%",
     icon: CheckSquare,
     positive: true,
-    color: "bg-blue-50 ",
+    bg: "bg-blue-200 ",
   },
   {
     title: "In Progress",
@@ -39,7 +41,7 @@ const stats = [
     change: "+23%",
     icon: Check,
     positive: true,
-    color: "bg-blue-50",
+    bg: "bg-teal-400",
   },
   {
     title: "Completed",
@@ -47,15 +49,15 @@ const stats = [
     change: "+23%",
     icon: CheckCircle2,
     positive: true,
-    color: "bg-blue-50 ",
+    bg: "bg-green-200 ",
   },
   {
     title: "Overdue",
     value: "02",
     change: "-8%",
-    icon: CalendarDays,
+    icon: AlertCircle,
     positive: true,
-    color: "bg-rose-50",
+    bg: "bg-rose-200",
   },
 ];
 // recent tasks
@@ -184,36 +186,53 @@ const Dashboard = () => {
                 Here's what's happening with your work today!
               </h1>
             </div>
-            <div>
-              <button className="bg-teal-600 px-3 py-2 rounded text-white text-sm transition delay-150 duration-300 ease-in-out hover:-translate-y-1  hover:bg-gray-800 cursor-pointer">
-                {" "}
-                <span className="font-bold text-xl">+</span> Create project
-              </button>
-            </div>
+
+            <button className="flex items-center gap-1 bg-teal-600 px-2 py-1 rounded text-white text-sm transition delay-150 duration-300 ease-in-out hover:-translate-y-1  hover:bg-gray-800 cursor-pointer">
+              <span className="font-bold text-xl">+</span>
+              Create project
+            </button>
           </section>
           {/* ============================================== */}
 
           {/* ============================= Cards ================== */}
-          <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5  text-white p-3">
+          <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5  p-3">
             {stats.map((item) => {
               const Icon = item.icon;
               return (
                 <div
-                  className={`bg-${item.color} bg-teal-800 gap-2 p-4 rounded cursor-pointer transition delay-150 duration-300 ease-in-out hover:-translate-y-2 hover:bg-gray-800`}
+                  className={`${item.bg} gap-2 p-4 rounded cursor-pointer transition delay-150 duration-300 ease-in-out hover:-translate-y-2 outline outline-gray-400`}
                 >
                   <div className="flex justify-between items-center">
-                    <h1 className="text-gray-300">{item.title}</h1>
-                    <Icon size={28} />
+                    <h1 className="text-gray-800 font-semibold">
+                      {item.title}
+                    </h1>
+
+                    <Icon
+                      size={28}
+                      className={
+                        item.title === "Overdue" ? "text-rose-700" : ""
+                      }
+                    />
                   </div>
                   <div className="flex justify-between items-center my-4">
-                    <h1 className="text-3xl font-bold">{item.value}</h1>
+                    <h1
+                      className={`${item.title === "Overdue" ? "text-rose-800" : "text-gray-800"} text-2xl font-bold`}
+                    >
+                      {item.value}
+                    </h1>
 
-                    <p className="flex items-center gap-2 text-sm text-green-300">
-                      <ArrowUpRight size={16} />
+                    <p className="flex items-center gap-2 text-sm text-green-700">
+                      {item.title === "Overdue" ? (
+                        <ArrowDownRight size={16} className="text-rose-700" />
+                      ) : (
+                        <ArrowUpRight size={16} />
+                      )}
                       <span>{item.change}</span>
                     </p>
                   </div>
-                  <h1 className="text-gray-300 text-sm md:text-sm font-semibold">
+                  <h1
+                    className={`${item.title === "Overdue" ? "text-rose-800" : "text-green-700"} text-sm md:text-sm font-semibold`}
+                  >
                     Compared to last month
                   </h1>
                 </div>
@@ -223,7 +242,7 @@ const Dashboard = () => {
           {/* ========================================= Recent Tasks  ===========================================*/}
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3 p-3">
-            <section className="min-w-0 rounded p-5 shadow-md xl:col-span-2">
+            <section className="min-w-0 border border-gray-300 rounded p-5 shadow-md xl:col-span-2">
               {/* ================ Table ============= */}
               {/* header */}
               <div className="mb-6 flex items-center justify-between">
@@ -243,7 +262,7 @@ const Dashboard = () => {
 
               {/* table of content */}
               <div className="overflow-x-auto">
-                <table className="w-full max-w-[650px] text-left">
+                <table className="w-full max-w-full text-left">
                   <thead>
                     <tr className="border-b border-b-gray-400 text-xs uppercase tracking-wide">
                       <th className="p-2 font-medium">TASK</th>
@@ -287,25 +306,29 @@ const Dashboard = () => {
               </div>
             </section>
             {/* ====================== Quick Actions ==================== */}
-            <section className="rounded shadow-2xl p-3 space-y-6">
+            <section className="border border-gray-300 rounded shadow-xl p-3 space-y-6">
               {/* title */}
               <h1 className="text-2xl font-bold mb-5 text-gray-800">
                 Quick Actions
               </h1>
-              <div className="flex items-center  gap-2 bg-teal-800 text-white/90 font-semibold border-2 border-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
+              <div className="flex items-center  gap-2 bg-teal-800 text-white/90 font-semibold rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
                 {" "}
                 <Plus size={19} className="" /> New Project
               </div>
-              <div className="flex items-center  gap-2 text-gray-800 font-semibold border-2 border-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
+              <div className="flex items-center  gap-2 text-gray-800 font-semibold outline outline-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white  transition delay-100 duration-300 ease-in-out cursor-pointer">
                 {" "}
                 <CheckSquare size={19} className="text-indigo-600" /> New Task
               </div>
-              <div className="flex items-center  gap-2 text-gray-800 font-semibold border-2 border-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
+              <div className="flex items-center  gap-2 text-gray-800 font-semibold outline outline-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white  transition delay-100 duration-300 ease-in-out cursor-pointer">
                 {" "}
                 <Users size={19} className="text-indigo-600" /> invite Member
               </div>
             </section>
           </div>
+          {/* 'footer' */}
+          <footer className="border-t border-t-gray-300 p-4 pt-5 my-2 text-center text-sm text-gray-800 ">
+            <p>&copy; 2026 DevTask, All rights reserved.</p>
+          </footer>
         </main>
       </div>
     </div>
