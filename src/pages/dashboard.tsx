@@ -33,7 +33,7 @@ const stats = [
     change: "+23%",
     icon: CheckSquare,
     positive: true,
-    bg: "bg-blue-200 ",
+    bg: "bg-sky-800",
   },
   {
     title: "In Progress",
@@ -238,6 +238,13 @@ const Dashboard = () => {
                 </div>
               );
             })}
+          </section>
+          {/* =================== charts ================ */}
+          <section className="grid grid-cols-1 md:grid-cols-2">
+            <div>
+              {/* chart - show the my tasks , inprogerss, complete... */}
+            </div>
+            <div>{/* table , show data in a table */}</div>
           </section>
           {/* ========================================= Recent Tasks  ===========================================*/}
 
