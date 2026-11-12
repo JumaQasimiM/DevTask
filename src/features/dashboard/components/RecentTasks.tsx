@@ -48,7 +48,6 @@ const RecentTask = () => {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-3 p-3">
       <section className="min-w-0 border border-gray-300 rounded p-5 shadow-md xl:col-span-2">
-        {/* ================ Table ============= */}
         {/* header */}
         <div className="mb-6 flex items-center justify-between">
           <div>
@@ -90,14 +89,14 @@ const RecentTask = () => {
                   </td>
                   <td className="py-5 pr-4 text-sm ">
                     <span
-                      className={`whitespace-nowrap rounded-full font-semibold px-2 py-1 ${statusStyle[item.status]}`}
+                      className={`whitespace-nowrap rounded font-semibold px-2 py-1 ${statusStyle[item.status]}`}
                     >
                       {item.status}
                     </span>
                   </td>
                   <td className="py-5 pr-4 text-sm">
                     <span
-                      className={`whitespace-nowrap rounded-full font-semibold px-2 py-1 ${priorityStyles[item.priority]}`}
+                      className={`whitespace-nowrap rounded font-semibold px-2 py-1 ${priorityStyles[item.priority]}`}
                     >
                       {item.priority}
                     </span>
@@ -112,17 +111,17 @@ const RecentTask = () => {
       <section className="border border-gray-300 rounded shadow-xl p-3 space-y-6">
         {/* title */}
         <h1 className="text-2xl font-bold mb-5 text-gray-800">Quick Actions</h1>
-        <div className="flex items-center  gap-2 bg-teal-800 text-white/90 font-semibold rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
+        <div className="flex items-center  gap-2 bg-sky-800 text-white/90 font-semibold rounded px-2 py-3 hover:bg-gray-800 hover:text-white transition delay-100 duration-300 ease-in-out cursor-pointer">
           {" "}
           <Plus size={19} className="" /> New Project
         </div>
-        <div className="flex items-center  gap-2 text-gray-800 font-semibold outline outline-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white  transition delay-100 duration-300 ease-in-out cursor-pointer">
+        <div className="flex items-center  gap-2 text-gray-800 font-semibold outline outline-gray-400 rounded px-2 py-3 hover:bg-sky-800 hover:text-white  transition delay-100 duration-300 ease-in-out cursor-pointer">
           {" "}
-          <CheckSquare size={19} className="text-indigo-600" /> New Task
+          <CheckSquare size={19} className="text-gray-800" /> New Task
         </div>
-        <div className="flex items-center  gap-2 text-gray-800 font-semibold outline outline-gray-400 rounded px-2 py-3 hover:bg-gray-800 hover:text-white  transition delay-100 duration-300 ease-in-out cursor-pointer">
+        <div className="flex items-center  gap-2 text-gray-800 font-semibold outline outline-gray-400 rounded px-2 py-3 hover:bg-sky-800 hover:text-white  transition delay-100 duration-300 ease-in-out cursor-pointer">
           {" "}
-          <Users size={19} className="text-indigo-600" /> invite Member
+          <Users size={19} className="text-gray-800" /> invite Member
         </div>
       </section>
     </div>
