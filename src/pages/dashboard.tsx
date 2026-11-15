@@ -58,7 +58,7 @@ const Dashboard = () => {
         {/* main */}
         <main className="w-full">
           {/* header */}
-          <section className=" flex justify-between items-center gap-3 bg-gray-50">
+          <section className=" flex justify-between items-center gap-3 bg-gray-200">
             {/* serach */}
             <div className="hidden sm:flex justify-between items-center gap-3 w-2/3 md:w-1/2 rounded border-none px-3 py-2 my-3">
               <input
@@ -94,42 +94,57 @@ const Dashboard = () => {
               </div>
             </div>
           </section>
-          {/* ========================= Welcome header ===================== */}
-          <section className="flex justify-between items-center px-3 py-3">
-            <div>
-              <h1 className="text-xl font-bold text-gray-700">
-                Welcome back! Ali
-              </h1>
-              <h1 className="text-gray-500 text-sm">
-                Here's what's happening with your work today!
-              </h1>
-            </div>
+          {/* ==================== content ================*/}
+          <div className="p-3">
+            {/* ========================= Welcome header ===================== */}
+            <section className="grid grid-cols-1 md:grid-cols-2">
+              {/* left div - state card and welcome msg */}
+              <div className="flex flex-col m-3 space-y-4">
+                {/* welcome div */}
+                <div className="mb-4">
+                  <h1 className="font-semibold text-2xl text-gray-800">
+                    Welcome back! martin
+                  </h1>
+                  <p className="text-gray-500 text-sm">
+                    Here's your state progress for the week.
+                  </p>
+                </div>
+                {/* state cards div */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <StatCard />
+                </div>
+              </div>
+              {/* right div state chart */}
+              <div className="bg-gray-100 m-3 p-3 shadow outline outline-gray-300 rounded">
+                <p className="mb-2 font-semibold text-gray-600">
+                  Task Completion Weekly
+                </p>
+                <p>
+                  Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                  Dolores eveniet quae aut sunt facilis quos repellat? Illo,
+                  amet ad animi tenetur nemo reiciendis dolorum recusandae qui
+                  suscipit dicta cupiditate dignissimos.
+                </p>
+              </div>
+            </section>
+            {/* =================== charts ================ */}
+            <section className="grid grid-cols-1 md:grid-cols-2">
+              <div>
+                ölsaml
+                {/* chart - show the my tasks , inprogerss, complete... */}
+              </div>
+              <div>{/* table , show data in a table */}</div>
+            </section>
 
-            <button className="flex items-center gap-1 bg-teal-600 px-2 py-1 rounded text-white text-sm transition delay-150 duration-300 ease-in-out hover:-translate-y-1  hover:bg-gray-800 cursor-pointer">
-              <span className="font-bold text-xl">+</span>
-              Create project
-            </button>
-          </section>
-          {/* ============================================== */}
+            {/* ========================================= Recent Tasks  ===========================================*/}
+            <RecentTask />
 
-          {/* ============================= state Cards ================== */}
-          <StatCard />
-
-          {/* =================== charts ================ */}
-          <section className="grid grid-cols-1 md:grid-cols-2">
-            <div>
-              {/* chart - show the my tasks , inprogerss, complete... */}
-            </div>
-            <div>{/* table , show data in a table */}</div>
-          </section>
-
-          {/* ========================================= Recent Tasks  ===========================================*/}
-          <RecentTask />
-
-          {/* 'footer' */}
-          <footer className="border-t border-t-gray-300 p-4 pt-5 my-2 text-center text-sm text-gray-800 ">
-            <p>&copy; 2026 DevTask, All rights reserved.</p>
-          </footer>
+            {/* ========================================= footer =========================================*/}
+            <footer className="border-t border-t-gray-300 p-4 pt-5 my-2 text-center text-sm text-gray-800 ">
+              <p>&copy; 2026 DevTask, All rights reserved.</p>
+            </footer>
+          </div>
+          {/* ===================================== end content ============================ */}
         </main>
       </div>
     </div>

@@ -15,7 +15,7 @@ const StatCard = () => {
       change: "+23%",
       icon: CheckSquare,
       positive: true,
-      bg: "bg-sky-800",
+      bg: "bg-gray-100",
     },
     {
       title: "In Progress",
@@ -23,7 +23,7 @@ const StatCard = () => {
       change: "+23%",
       icon: Check,
       positive: true,
-      bg: "bg-teal-400",
+      bg: "bg-gray-100",
     },
     {
       title: "Completed",
@@ -31,31 +31,29 @@ const StatCard = () => {
       change: "+23%",
       icon: CheckCircle2,
       positive: true,
-      bg: "bg-green-200 ",
-    },
-    {
-      title: "Overdue",
-      value: "02",
-      change: "-8%",
-      icon: AlertCircle,
-      positive: true,
-      bg: "bg-rose-200",
+      bg: "bg-gray-100 ",
     },
   ];
   return (
-    <section className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5  p-3">
+    <>
       {stats.map((item) => {
         const Icon = item.icon;
         return (
           <div
-            className={`${item.bg} gap-2 p-4 rounded cursor-pointer transition delay-150 duration-300 ease-in-out hover:-translate-y-2 outline outline-gray-400`}
+            className={`${item.bg} gap-2 p-4 rounded cursor-pointer transition delay-150 duration-300 ease-in-out hover:-translate-y-2 outline outline-gray-300 shadow`}
           >
             <div className="flex justify-between items-center">
-              <h1 className="text-gray-800 font-semibold">{item.title}</h1>
+              <h1 className="text-gray-700 font-semibold">{item.title}</h1>
 
               <Icon
                 size={28}
-                className={item.title === "Overdue" ? "text-rose-700" : ""}
+                className={
+                  item.title === "Completed"
+                    ? "text-green-500"
+                    : item.title === "In Progress"
+                      ? "text-sky-400"
+                      : ""
+                }
               />
             </div>
             <div className="flex justify-between items-center my-4">
@@ -65,7 +63,7 @@ const StatCard = () => {
                 {item.value}
               </h1>
 
-              <p className="flex items-center gap-2 text-sm text-green-700">
+              <p className="flex items-center gap-1 text-sm text-green-600">
                 {item.title === "Overdue" ? (
                   <ArrowDownRight size={16} className="text-rose-700" />
                 ) : (
@@ -82,7 +80,7 @@ const StatCard = () => {
           </div>
         );
       })}
-    </section>
+    </>
   );
 };
 
