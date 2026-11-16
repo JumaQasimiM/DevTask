@@ -4,14 +4,16 @@ import Header from "../features/dashboard/components/Header";
 
 const DashboardLayout = () => {
   return (
-    <div className="min-h-screen w-full ">
+    <div className="flex ">
       {/* sidebar */}
       <Sidebar />
+
       {/* main content */}
-      <div className="md:ml-64">
+      <div className="w-full min-w-0">
         {/* header */}
         <Header />
-        <main className="p-6">
+
+        <main className="p-3">
           <Outlet />
         </main>
       </div>
