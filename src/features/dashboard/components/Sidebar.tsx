@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import {
   CheckSquare,
   FolderKanban,
@@ -8,11 +9,11 @@ import {
 } from "lucide-react";
 
 const navigation = [
-  { name: "Dashboard", icon: LayoutDashboard },
-  { name: "Projects", icon: FolderKanban },
-  { name: "Tasks", icon: CheckSquare, active: true },
-  { name: "Team", icon: Users },
-  { name: "Settings", icon: Settings },
+  { name: "Dashboard", path: "/app", icon: LayoutDashboard },
+  { name: "Projects", path: "/app/projects", icon: FolderKanban },
+  { name: "Tasks", path: "/app/tasks", icon: CheckSquare },
+  { name: "Team", path: "/app/team", icon: Users },
+  { name: "Settings", path: "/app/settings", icon: Settings },
 ];
 const Sidebar = () => {
   return (
@@ -31,15 +32,24 @@ const Sidebar = () => {
         {navigation.map((item) => {
           const Icon = item.icon;
           return (
-            <a
-              key={item.name}
-              className={`flex gap-3 items-center rounded px-3 py-2 font-semibold
-                    ${item.active === true ? "bg-teal-800" : ""}
-                    `}
+            <NavLink
+              to={item.path}
+              key={item.path}
+              // =========================================
+              // the path is app/project or dashboard ... and dashboard is alwas active , then i have (end) used , /app ignore juzt /dashboard or project ...
+              end={item.path === "/app"}
+              // ==========================================
+              // className={`flex gap-3 items-center rounded px-3 py-2 font-semibold
+              //       ${item.active === true ? "bg-teal-800" : ""}
+              //       `}
+
+              className={({ isActive }) =>
+                `flex gap-3 items-center rounded px-3 py-2 font-semibold ${isActive ? "bg-teal-800" : "hover:bg-teal-600"}`
+              }
             >
               <Icon size={19} />
               {item.name}
-            </a>
+            </NavLink>
           );
         })}
       </nav>
