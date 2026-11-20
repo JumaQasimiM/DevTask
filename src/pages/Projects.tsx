@@ -1,6 +1,7 @@
 import { FolderKanban, Pencil, Trash2 } from "lucide-react";
 
 import StatCard from "../features/dashboard/components/StatCard";
+import { Link } from "react-router-dom";
 
 const Projects = () => {
   return (
@@ -22,9 +23,12 @@ const Projects = () => {
               </div>
             </div>
             {/* create btn section */}
-            <button className="py-2 px-2 bg-sky-800 rounded text-white/90">
+            <Link
+              to={"createproject"}
+              className="py-2 px-2 bg-sky-800 rounded text-white/90"
+            >
               create project
-            </button>
+            </Link>
           </div>
           {/* state cards section */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
