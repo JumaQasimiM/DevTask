@@ -25,7 +25,7 @@ const Projects = () => {
             {/* create btn section */}
             <Link
               to={"createproject"}
-              className="py-2 px-2 bg-sky-800 rounded text-white/90"
+              className="rounded bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-teal-700"
             >
               create project
             </Link>
