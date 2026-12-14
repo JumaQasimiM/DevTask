@@ -1,3 +1,5 @@
+import { Input } from "../features/projects/components/Input";
+
 const CreateProject = () => {
   const labelStyle = "font-semibold text-gray-600";
   const inputStyle =
@@ -21,13 +23,13 @@ const CreateProject = () => {
             <label htmlFor="title" className={labelStyle}>
               Project Title
             </label>
-            <input
-              type="text"
+            <Input
               id="title"
               name="title"
-              placeholder="Enter project title"
-              className={inputStyle}
-              required
+              type="text"
+              value=""
+              style={inputStyle}
+              placeholder="Project name"
             />
           </div>
           {/* Description */}
@@ -169,8 +171,7 @@ const CreateProject = () => {
 
             <button
               type="submit"
-              className="rounded bg-sky-8cls
-              00 px-4 py-2 font-semibold text-white hover:bg-teal-700"
+              className="rounded bg-sky-800 px-4 py-2 font-semibold text-white hover:bg-teal-700"
             >
               Create Project
             </button>
