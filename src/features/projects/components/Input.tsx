@@ -7,17 +7,27 @@ export const Input = ({
   placeholder,
   id,
   style = "",
+  label,
+  lableStyle = "",
+
   onChange,
 }: InputProps) => {
   return (
-    <input
-      type={type}
-      name={name}
-      id={id}
-      value={value}
-      placeholder={placeholder}
-      className={style}
-      onChange={(e) => onChange(e.target.value)}
-    />
+    <div
+      className={`flex flex-col gap-2 ${name === "title" ? "md:col-span-2" : ""}`}
+    >
+      <label htmlFor="title" className={lableStyle}>
+        {label}
+      </label>
+      <input
+        type={type}
+        name={name}
+        id={id}
+        value={value}
+        placeholder={placeholder}
+        className={style}
+        onChange={(e) => onChange(e.target.value)}
+      />
+    </div>
   );
 };
