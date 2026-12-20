@@ -1,9 +1,77 @@
+import { useState } from "react";
 import { Input } from "../features/projects/components/Input";
+import Select from "../features/projects/components/Select";
+import type {
+  ProjectPriority,
+  ProjectStatus,
+} from "../features/projects/types";
 
 const CreateProject = () => {
   const labelStyle = "font-semibold text-gray-600";
   const inputStyle =
     "w-full outline outline-sky-800 py-2 px-3 rounded text-gray-700 focus:outline-2 focus:outline-sky-500";
+  const [name, setname] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
+  const [technologies, setTechnologies] = useState<string[]>([]);
+  const [teamMembers, setTeamMembers] = useState<string[]>([]);
+  const [projectManager, setProjectManager] = useState<string>("");
+  const [category, setCategory] = useState<string>("");
+  const [projectStatus, setProjectStatus] = useState<ProjectStatus>("ACTIVE");
+
+  const [projectPriority, setProjectPriority] =
+    useState<ProjectPriority>("MEDIUM");
+
+  const [startDate, setStartDate] = useState<string>("");
+  const [dueDate, setDueDate] = useState<string>("");
+
+  // Technologies
+  const technologyOptions = [
+    { label: "HTML5", value: "html" },
+    { label: "CSS", value: "css" },
+    { label: "JavaScript", value: "js" },
+    { label: "React", value: "react" },
+    { label: "Spring", value: "spring" },
+  ];
+  // Members
+  const teamMembersOptions = [
+    { label: "Juma", value: "juma" },
+    { label: "Lukas", value: "lukas" },
+    { label: "Martin", value: "martin" },
+    { label: "Mohammad", value: "mohmmad" },
+  ];
+  //Categories
+  const categoryOptions = [
+    { label: "Web Development", value: "WEB_DEVELOPMENT" },
+    { label: "Mobile Development", value: "MOBILE_DEVELOPMENT" },
+    { label: "Backend Development", value: "BACKEND_DEVELOPMENT" },
+    { label: "Frontend Development", value: "FRONTEND_DEVELOPMENT" },
+    { label: "Desktop Application", value: "DESKTOP_APPLICATION" },
+    { label: "AI & Machine Learning", value: "AI_ML" },
+    { label: "Data Science", value: "DATA_SCIENCE" },
+    { label: "Cloud Computing", value: "CLOUD_COMPUTING" },
+    { label: "DevOps", value: "DEVOPS" },
+    { label: "Database Development", value: "DATABASE_DEVELOPMENT" },
+    { label: "UI/UX Design", value: "UI_UX_DESIGN" },
+    { label: "API Development", value: "API_DEVELOPMENT" },
+    { label: "E-Commerce", value: "E_COMMERCE" },
+    { label: "Other", value: "OTHER" },
+  ];
+  // status
+  const statusOptions = [
+    { label: "In Planung", value: "PLANNING" },
+    { label: "Aktiv", value: "ACTIVE" },
+    { label: "Pausiert", value: "ON_HOLD" },
+    { label: "Abgeschlossen", value: "COMPLETED" },
+    { label: "Abgebrochen", value: "CANCELLED" },
+  ];
+
+  //Priority
+  const priorityOptions = [
+    { label: "Low", value: "LOW" },
+    { label: "Medium", value: "MEDIUM" },
+    { label: "High", value: "HIGH" },
+    { label: "Urgent", value: "URGENT" },
+  ];
 
   return (
     <section className="m-3 rounded border border-gray-300 shadow">
@@ -19,19 +87,18 @@ const CreateProject = () => {
       <div className="p-4">
         <form className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {/* Title */}
-          <div className="flex flex-col gap-2 md:col-span-2">
-            <label htmlFor="title" className={labelStyle}>
-              Project Title
-            </label>
-            <Input
-              id="title"
-              name="title"
-              type="text"
-              value=""
-              style={inputStyle}
-              placeholder="Project name"
-            />
-          </div>
+          <Input
+            id="title"
+            name="title"
+            label="Project Title"
+            type="text"
+            value={name}
+            style={inputStyle}
+            lableStyle={labelStyle}
+            placeholder="Project name"
+            onChange={setname}
+          />
+
           {/* Description */}
           <div className="flex flex-col gap-2 md:col-span-2">
             <label htmlFor="description" className={labelStyle}>
@@ -40,6 +107,10 @@ const CreateProject = () => {
             <textarea
               id="description"
               name="description"
+              value={description}
+              onChange={(description) =>
+                setDescription(description.target.value)
+              }
               rows={4}
               placeholder="Describe your project..."
               className={inputStyle}
@@ -47,118 +118,103 @@ const CreateProject = () => {
           </div>
 
           {/* Members */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="members" className={labelStyle}>
-              Team Members
-            </label>
-            <select id="members" name="members" className={inputStyle} multiple>
-              <option value="ali">Ali</option>
-              <option value="mohammad">Mohammad</option>
-              <option value="sara">Sara</option>
-              <option value="martin">Martin</option>
-              <option value="lukas">Lukas</option>
-            </select>
-            <p className="text-xs text-gray-500">
-              Hold Ctrl (Windows) or Command (Mac) to select multiple members.
-            </p>
-          </div>
-          {/* Technologies */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="technologies" className={labelStyle}>
-              Technologies
-            </label>
-            <select
-              id="technologies"
-              name="technologies"
-              className={inputStyle}
-              multiple
-            >
-              <option value="html">HTML5,CSS</option>
-              <option value="js">JavaScript</option>
-              <option value="react">React js</option>
-              <option value="spring">Spring</option>
-            </select>
-            <p className="text-xs text-gray-500">
-              Hold Ctrl (Windows) or Command (Mac) to select multiple members.
-            </p>
-          </div>
-          {/* project manager */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="projectManager" className={labelStyle}>
-              Project Manager
-            </label>
-            <select
-              name="projectManager"
-              id="projectManager"
-              className={inputStyle}
-            >
-              <option value="ali">Ali</option>
-              <option value="lukas">Lukas</option>
-              <option value="mh">Mohammad</option>
-            </select>
-          </div>
-          {/* category */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="category" className={labelStyle}>
-              Category
-            </label>
-            <select name="category" id="category" className={inputStyle}>
-              <option value="web_ent">Web Entwickler</option>
-              <option value="back_ent">BackEnd Entwickler</option>
-              <option value="web_ent">Web Entwickler</option>
-            </select>
-          </div>
-          {/* Status */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="status" className={labelStyle}>
-              Status
-            </label>
-            <select id="status" name="status" className={inputStyle}>
-              <option value="In Planung">In Planung</option>
-              <option value="In Bearbeitung">In Bearbeitung</option>
-              <option value="Abgeschlossen">Abgeschlossen</option>
-              <option value="Pausiert">Pausiert</option>
-            </select>
-          </div>
-          {/* Priority */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="priority" className={labelStyle}>
-              Priority
-            </label>
-            <select id="priority" name="priority" className={inputStyle}>
-              <option value="low">Low</option>
-              <option value="high">High</option>
-              <option value="midium">Midium</option>
-            </select>
-          </div>
 
+          <Select
+            id="teamMembers"
+            name="teamMembers"
+            label="Team Members"
+            type="multiple"
+            style={inputStyle}
+            lableStyle={labelStyle}
+            options={teamMembersOptions}
+            value={teamMembers}
+            onChange={(value) => setTeamMembers(value as string[])}
+          />
+          {/* Technologies */}
+          <Select
+            id="technologies"
+            name="technologies"
+            label="Technologies"
+            type="multiple"
+            value={technologies}
+            style={inputStyle}
+            lableStyle={labelStyle}
+            options={technologyOptions}
+            onChange={(value) => setTechnologies(value as string[])}
+          />
+          {/* project manager */}
+          <Select
+            id="projectManager"
+            name="projectManager"
+            label="Project Manager"
+            type="single"
+            style={inputStyle}
+            lableStyle={labelStyle}
+            options={teamMembersOptions}
+            value={projectManager}
+            onChange={(value) => setProjectManager(value as string)}
+          />
+          {/* category */}
+          <Select
+            id="category"
+            name="category"
+            label="Categories"
+            style={inputStyle}
+            lableStyle={labelStyle}
+            type="single"
+            options={categoryOptions}
+            value={category}
+            onChange={(category) => setCategory(category as string)}
+          />
+          {/* Status */}
+          <Select
+            id="projectStatus"
+            name="projectStatus"
+            label="Status"
+            type="single"
+            style={inputStyle}
+            lableStyle={labelStyle}
+            options={statusOptions}
+            value={projectStatus}
+            onChange={(status) => setProjectStatus(status as ProjectStatus)}
+          />
+          {/* Priority */}
+          <Select
+            id="projectPriority"
+            name="projectPriority"
+            label="Priority"
+            type="single"
+            style={inputStyle}
+            lableStyle={labelStyle}
+            options={priorityOptions}
+            value={projectPriority}
+            onChange={(priority) =>
+              setProjectPriority(priority as ProjectPriority)
+            }
+          />
           {/* Start Date */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="startDate" className={labelStyle}>
-              Start Date
-            </label>
-            <input
-              type="date"
-              id="startDate"
-              name="startDate"
-              className={inputStyle}
-              required
-            />
-          </div>
+          <Input
+            id="startDate"
+            name="startDate"
+            label="Start Date"
+            lableStyle={labelStyle}
+            style={inputStyle}
+            type="date"
+            value={startDate}
+            onChange={(startDate) => setStartDate(startDate as string)}
+          />
 
           {/* Due Date */}
-          <div className="flex flex-col gap-2">
-            <label htmlFor="dueDate" className={labelStyle}>
-              Due Date
-            </label>
-            <input
-              type="date"
-              id="dueDate"
-              name="dueDate"
-              className={inputStyle}
-              required
-            />
-          </div>
+          <Input
+            id="dueDate"
+            name="dueDate"
+            label="Due Date"
+            lableStyle={labelStyle}
+            style={inputStyle}
+            type="date"
+            value={dueDate}
+            onChange={(dueDate) => setDueDate(dueDate as string)}
+          />
 
           {/* Buttons */}
           <div className="flex justify-end gap-3 border-t border-gray-200 pt-4 md:col-span-2">
