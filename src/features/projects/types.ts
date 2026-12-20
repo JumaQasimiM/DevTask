@@ -1,11 +1,16 @@
-type Status = "ACTIVE" | "COMPLETED" | "ON_HOLD";
-type Priority = "HIGH" | "LOW" | "MEDIUM";
+export type ProjectStatus =
+  | "PLANNING"
+  | "ACTIVE"
+  | "ON_HOLD"
+  | "COMPLETED"
+  | "CANCELLED";
 
+export type ProjectPriority = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
 export interface Project {
   name: string;
   description: string;
-  status: Status;
-  priority: Priority;
+  status: ProjectStatus;
+  priority: ProjectPriority;
   managerId: number;
   startDate: string;
   endDate: string;
@@ -20,6 +25,8 @@ export interface InputProps {
   value: string;
   placeholder?: string;
   name: string;
+  lableStyle: string;
+  label: string;
   id: string;
   style?: string;
   onChange: (value: string) => void;
