@@ -1,0 +1,427 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "M. Juma",
+      "email": "juma@example.com",
+      "role": "Owner"
+    },
+    {
+      "id": "2",
+      "name": "Alex Weber",
+      "email": "alex@example.com",
+      "role": "Developer"
+    },
+    {
+      "id": "3",
+      "name": "Sarah Klein",
+      "email": "sarah@example.com",
+      "role": "Designer"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1",
+      "name": "E-Commerce Platform",
+      "description": "Modern online shop with payment integration.",
+      "status": "ACTIVE",
+      "priority": "High",
+      "category": "Web Development",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Java",
+        "Spring Boot",
+        "MySQL"
+      ],
+      "startDate": "2026-12-01",
+      "dueDate": "2027-02-28",
+      "ManagerId": "1",
+      "memberIds": ["1", "2", "3"],
+      "progress": 65
+    },
+    {
+      "id": "2",
+      "name": "AI Chat Assistant",
+      "description": "AI-powered chatbot for customer support.",
+      "status": "PLANNING",
+      "priority": "High",
+      "category": "Artificial Intelligence",
+      "technologies": [
+        "Python",
+        "React",
+        "FastAPI",
+        "PostgreSQL",
+        "OpenAI API"
+      ],
+      "startDate": "2026-12-15",
+      "dueDate": "2027-03-15",
+      "ManagerId": "1",
+      "memberIds": ["1", "2"],
+      "progress": 20
+    },
+    {
+      "id": "3",
+      "name": "Portfolio Website",
+      "description": "Personal developer portfolio with modern responsive design.",
+      "status": "COMPLETED",
+      "priority": "Medium",
+      "category": "Frontend",
+      "technologies": ["HTML", "CSS", "TypeScript", "React", "Tailwind CSS"],
+      "startDate": "2026-11-01",
+      "dueDate": "2026-12-20",
+      "ManagerId": "1",
+      "memberIds": ["1", "3"],
+      "progress": 100
+    },
+    {
+      "id": "4",
+      "name": "Task Management API",
+      "description": "REST API for managing projects, tasks and users.",
+      "status": "PLANNING",
+      "priority": "Urgent",
+      "category": "Backend",
+      "technologies": ["Java", "Spring Boot", "MySQL", "Docker", "Git"],
+      "startDate": "2026-12-10",
+      "dueDate": "2027-01-30",
+      "ManagerId": "2",
+      "memberIds": ["1", "2"],
+      "progress": 45
+    },
+    {
+      "id": "5",
+      "name": "Mobile Banking App",
+      "description": "Mobile banking application for managing transactions.",
+      "status": "CANCELLED",
+      "priority": "High",
+      "category": "Mobile Development",
+      "technologies": [
+        "JavaScript",
+        "TypeScript",
+        "React Native",
+        "Java",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
+      "startDate": "2026-11-20",
+      "dueDate": "2027-04-15",
+      "ManagerId": "2",
+      "memberIds": ["1", "2", "3"],
+      "progress": 35
+    },
+    {
+      "id": "6",
+      "name": "Cloud Infrastructure",
+      "description": "Cloud environment for deploying web applications.",
+      "status": "On Hold",
+      "priority": "Medium",
+      "category": "Cloud Computing",
+      "technologies": [
+        "Docker",
+        "Linux",
+        "AWS",
+        "GitHub Actions",
+        "Kubernetes"
+      ],
+      "startDate": "2026-12-05",
+      "dueDate": "2027-03-20",
+      "ManagerId": "2",
+      "memberIds": ["1", "2"],
+      "progress": 30
+    },
+    {
+      "id": "7",
+      "name": "Employee Management System",
+      "description": "System for managing employees and departments.",
+      "status": "COMPLETED",
+      "priority": "Medium",
+      "category": "Software Development",
+      "technologies": ["Java", "Spring Boot", "React", "MySQL", "TypeScript"],
+      "startDate": "2027-01-05",
+      "dueDate": "2027-05-30",
+      "ManagerId": "1",
+      "memberIds": ["1", "2", "3"],
+      "progress": 0
+    },
+    {
+      "id": "8",
+      "name": "Analytics Dashboard",
+      "description": "Interactive dashboard with charts and business statistics.",
+      "status": "COMPLETED",
+      "priority": "High",
+      "category": "Data Analytics",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Recharts",
+        "Python"
+      ],
+      "startDate": "2026-12-08",
+      "dueDate": "2027-02-10",
+      "ManagerId": "1",
+      "memberIds": ["1", "2", "3"],
+      "progress": 75
+    },
+    {
+      "id": "9",
+      "name": "Learning Management System",
+      "description": "Online learning platform with courses and student tracking.",
+      "status": "COMPLETED",
+      "priority": "Low",
+      "category": "Web Development",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "Django",
+        "PostgreSQL"
+      ],
+      "startDate": "2026-09-01",
+      "dueDate": "2026-12-15",
+      "ManagerId": "2",
+      "memberIds": ["1", "2", "3"],
+      "progress": 100
+    },
+    {
+      "id": "10",
+      "name": "Inventory Management",
+      "description": "Application for tracking products and warehouse operations.",
+      "status": "PLANNING",
+      "priority": "Urgent",
+      "category": "Database",
+      "technologies": ["Java", "Spring Boot", "MySQL", "React", "Docker"],
+      "startDate": "2026-12-12",
+      "dueDate": "2027-01-25",
+      "ManagerId": "2",
+      "memberIds": ["1", "2"],
+      "progress": 55
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "projectId": "1",
+      "title": "Design product page",
+      "description": "Create a responsive product page.",
+      "status": "In Progress",
+      "priority": "High",
+      "assignedTo": "3",
+      "dueDate": "2027-01-10",
+      "createdAt": "2026-12-05"
+    },
+    {
+      "id": "2",
+      "projectId": "1",
+      "title": "Implement shopping cart",
+      "description": "Add cart functionality with React.",
+      "status": "To Do",
+      "priority": "High",
+      "assignedTo": "2",
+      "dueDate": "2027-01-15",
+      "createdAt": "2026-12-06"
+    },
+    {
+      "id": "3",
+      "projectId": "1",
+      "title": "Create navigation",
+      "description": "Build responsive navigation bar.",
+      "status": "Completed",
+      "priority": "Medium",
+      "assignedTo": "1",
+      "dueDate": "2026-12-20",
+      "createdAt": "2026-12-03"
+    },
+    {
+      "id": "4",
+      "projectId": "2",
+      "title": "Research AI APIs",
+      "description": "Compare available AI APIs.",
+      "status": "In Progress",
+      "priority": "High",
+      "assignedTo": "1",
+      "dueDate": "2027-01-20",
+      "createdAt": "2026-12-16"
+    },
+    {
+      "id": "5",
+      "projectId": "3",
+      "title": "Deploy portfolio",
+      "description": "Deploy the website to Netlify.",
+      "status": "Completed",
+      "priority": "Medium",
+      "assignedTo": "1",
+      "dueDate": "2026-12-20",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": "6",
+      "projectId": "4",
+      "title": "Create project endpoints",
+      "description": "Implement CRUD endpoints for projects.",
+      "status": "In Progress",
+      "priority": "Urgent",
+      "assignedTo": "2",
+      "dueDate": "2027-01-25",
+      "createdAt": "2026-12-12"
+    },
+    {
+      "id": "7",
+      "projectId": "5",
+      "title": "Design banking dashboard",
+      "description": "Create the mobile dashboard layout.",
+      "status": "In Progress",
+      "priority": "High",
+      "assignedTo": "3",
+      "dueDate": "2027-01-18",
+      "createdAt": "2026-12-01"
+    },
+    {
+      "id": "8",
+      "projectId": "5",
+      "title": "Transaction history",
+      "description": "Display account transaction history.",
+      "status": "To Do",
+      "priority": "High",
+      "assignedTo": "2",
+      "dueDate": "2027-02-10",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "id": "9",
+      "projectId": "6",
+      "title": "Configure Docker",
+      "description": "Create Docker containers for the application.",
+      "status": "On Hold",
+      "priority": "Medium",
+      "assignedTo": "2",
+      "dueDate": "2027-01-30",
+      "createdAt": "2026-12-08"
+    },
+    {
+      "id": "10",
+      "projectId": "7",
+      "title": "Design database schema",
+      "description": "Create tables for employees and departments.",
+      "status": "To Do",
+      "priority": "High",
+      "assignedTo": "1",
+      "dueDate": "2027-01-20",
+      "createdAt": "2026-12-18"
+    },
+    {
+      "id": "11",
+      "projectId": "8",
+      "title": "Create statistics cards",
+      "description": "Build reusable dashboard statistic cards.",
+      "status": "Completed",
+      "priority": "Medium",
+      "assignedTo": "1",
+      "dueDate": "2026-12-20",
+      "createdAt": "2026-12-09"
+    },
+    {
+      "id": "12",
+      "projectId": "8",
+      "title": "Implement charts",
+      "description": "Create interactive charts using Recharts.",
+      "status": "In Progress",
+      "priority": "High",
+      "assignedTo": "1",
+      "dueDate": "2027-01-15",
+      "createdAt": "2026-12-11"
+    },
+    {
+      "id": "13",
+      "projectId": "9",
+      "title": "Create course page",
+      "description": "Build the course overview page.",
+      "status": "Completed",
+      "priority": "Medium",
+      "assignedTo": "3",
+      "dueDate": "2026-12-10",
+      "createdAt": "2026-11-15"
+    },
+    {
+      "id": "14",
+      "projectId": "10",
+      "title": "Product management",
+      "description": "Implement product CRUD operations.",
+      "status": "In Progress",
+      "priority": "Urgent",
+      "assignedTo": "2",
+      "dueDate": "2027-01-12",
+      "createdAt": "2026-12-13"
+    },
+    {
+      "id": "15",
+      "projectId": "10",
+      "title": "Stock tracking",
+      "description": "Track product quantities in the warehouse.",
+      "status": "To Do",
+      "priority": "High",
+      "assignedTo": "1",
+      "dueDate": "2027-01-20",
+      "createdAt": "2026-12-15"
+    },
+    {
+      "id": "16",
+      "projectId": "2",
+      "title": "Design chat interface",
+      "description": "Create a responsive chatbot interface.",
+      "status": "To Do",
+      "priority": "Medium",
+      "assignedTo": "3",
+      "dueDate": "2027-01-25",
+      "createdAt": "2026-12-17"
+    },
+    {
+      "id": "17",
+      "projectId": "4",
+      "title": "Implement user endpoints",
+      "description": "Create REST endpoints for user management.",
+      "status": "In Progress",
+      "priority": "High",
+      "assignedTo": "2",
+      "dueDate": "2027-01-22",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "id": "18",
+      "projectId": "3",
+      "title": "Build contact form",
+      "description": "Create a contact form with validation.",
+      "status": "Completed",
+      "priority": "Low",
+      "assignedTo": "1",
+      "dueDate": "2026-12-15",
+      "createdAt": "2026-11-20"
+    },
+    {
+      "id": "19",
+      "projectId": "7",
+      "title": "Design employee dashboard",
+      "description": "Create the employee management UI.",
+      "status": "To Do",
+      "priority": "Medium",
+      "assignedTo": "3",
+      "dueDate": "2027-02-05",
+      "createdAt": "2026-12-19"
+    },
+    {
+      "id": "20",
+      "projectId": "6",
+      "title": "Configure cloud deployment",
+      "description": "Prepare the cloud deployment pipeline.",
+      "status": "On Hold",
+      "priority": "Medium",
+      "assignedTo": "2",
+      "dueDate": "2027-02-15",
+      "createdAt": "2026-12-10"
+    }
+  ]
+}
