@@ -6,14 +6,20 @@ export type ProjectStatus =
   | "CANCELLED";
 
 export type ProjectPriority = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
+
 export interface Project {
+  id: string;
   name: string;
   description: string;
   status: ProjectStatus;
   priority: ProjectPriority;
-  managerId: number;
+  category: string;
+  technologies: string[];
   startDate: string;
-  endDate: string;
+  dueDate: string;
+  ManagerId: string;
+  memberIds: string[];
+  progress: number;
 }
 
 // input type
