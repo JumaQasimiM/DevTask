@@ -10,3 +10,12 @@ export interface LoginProps {
   onPasswordChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onLogin: (e: React.SubmitEvent<HTMLFormElement>) => void;
 }
+
+// users
+
+export interface Users {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+}

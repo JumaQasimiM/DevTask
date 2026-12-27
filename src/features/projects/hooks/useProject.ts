@@ -6,7 +6,8 @@ type GetProject = {
   id: string | undefined;
 };
 export const useGetProject = ({ id }: GetProject) => {
-  return useFetch<Project>({
+  const { data: project } = useFetch<Project>({
     url: `${ApiURL}/projects/${id}`,
   });
+  return { project };
 };
