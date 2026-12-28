@@ -8,6 +8,7 @@ import { Projects } from "./features/projects/pages/Projects";
 
 import { ToastContainer, Bounce } from "react-toastify";
 import { Tasks } from "./features/Task/pages/tasks";
+import { CreateTask } from "./features/Task/pages/CreateTask";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="projects/createproject" element={<CreateProject />} />
           <Route path="projects/:id" element={<ProjectDetail />} />
           <Route path="tasks" element={<Tasks />} />
+          <Route path="tasks/createTask" element={<CreateTask />} />
         </Route>
       </Routes>
     </>
