@@ -1,33 +1,33 @@
-import { FolderKanban } from "lucide-react";
 import { Link } from "react-router-dom";
 import StatCard from "../../dashboard/components/StatCard";
-import { ProjectsTable } from "../../projects/components/ProjectsTable";
+
+// icon
+import { ListTodo } from "lucide-react";
+import { TasksTable } from "../components/TasksTable";
 
 export const Tasks = () => {
   return (
     <section className="w-full md:p-3">
       {/* ================= header =================== */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 m-3">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 m-3">
         {/* left div (state cards and title) */}
         <section className="flex flex-col gap-3 ">
           {/* titile sectin */}
           <div className="flex justify-between items-center">
             {/* title section */}
             <div className="flex items-center gap-3">
-              <FolderKanban size={52} className="text-sky-800" />
+              <ListTodo size={42} className="text-sky-800" />
               <div className="">
-                <h2 className="text-2xl font-bold text-gray-600">
-                  My Projects
-                </h2>
-                <p className="text-sm text-slate-400">manage all projects</p>
+                <h2 className="text-xl font-bold text-gray-600">Tasks</h2>
+                <p className="text-sm text-slate-400">manage all tasks</p>
               </div>
             </div>
             {/* create btn section */}
             <Link
-              to={"createproject"}
+              to={"createtask"}
               className="rounded bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-teal-700"
             >
-              create project
+              Create Task
             </Link>
           </div>
           {/* ================ state cards section ===================*/}
@@ -48,7 +48,7 @@ export const Tasks = () => {
         </section>
       </div>
       {/* table */}
-      <ProjectsTable />
+      <TasksTable />
     </section>
   );
 };
