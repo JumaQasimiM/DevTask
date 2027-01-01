@@ -1,6 +1,6 @@
 // icons
 import { Link } from "react-router-dom";
-import { Pencil, Trash2, ListTodo, FolderKanban } from "lucide-react";
+import { Pencil, ListTodo, FolderKanban } from "lucide-react";
 
 // hooks
 import { useTasks } from "../hook/useTasks";
@@ -8,6 +8,7 @@ import { useUsers } from "../../auth/hooks/useUsers";
 
 // images
 import avator from "../../../assets/avator.png";
+import { DeleteTaskButton } from "./DeleteTaskButton";
 
 // styles
 const statusStyles: Record<string, string> = {
@@ -19,9 +20,9 @@ const statusStyles: Record<string, string> = {
 };
 
 export const TasksTable = () => {
+  // HOOK
   const { tasks } = useTasks();
   const { users } = useUsers();
-
   // Format date
   const formatDate = (date: string) =>
     new Intl.DateTimeFormat("de-DE").format(new Date(`${date}T00:00:00`));
@@ -136,14 +137,8 @@ export const TasksTable = () => {
                       <Pencil size={17} />
                     </button>
 
-                    <button
-                      type="button"
-                      aria-label="Task löschen"
-                      title="Delete task"
-                      className="rounded-lg p-2 text-rose-600 transition-colors hover:bg-rose-100"
-                    >
-                      <Trash2 size={17} />
-                    </button>
+                    {/* delete task */}
+                    <DeleteTaskButton id={item.id} />
                   </div>
                 </td>
               </tr>
